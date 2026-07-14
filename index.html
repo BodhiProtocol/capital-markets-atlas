@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capital Markets Atlas · BodhiProtocol</title>
+<meta name="description" content="Learn capital markets visually. Every concept — CCP, Clearing, Settlement, Swap, Repo, FIX, MT103 — explained in plain English with one unforgettable diagram. A new joiner understands in under a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6FB;
+  --surface:#FFFFFF;
+  --surface-2:#F7F8FC;
+  --surface-3:#F0F1F8;
+  --border:#E9EAF2;
+  --border-2:#EFF0F6;
+  --primary:#6D5AE6;
+  --primary-ink:#5B49D6;
+  --primary-soft:#F0EEFE;
+  --primary-soft-2:#E9E5FD;
+  --blue:#3B82F6;
+  --blue-soft:#EAF1FE;
+  --green:#12B886;
+  --green-soft:#E6F7F1;
+  --amber:#E8990C;
+  --amber-soft:#FDF1DE;
+  --pink:#E1568B;
+  --pink-soft:#FCEBF2;
+  --ink:#1C2135;
+  --ink-2:#3A4055;
+  --body:#5B6178;
+  --muted:#8A90A6;
+  --faint:#AEB3C6;
+  --shadow-sm:0 1px 2px rgba(28,33,53,.05);
+  --shadow:0 2px 6px rgba(28,33,53,.05),0 12px 28px -18px rgba(28,33,53,.22);
+  --shadow-lg:0 24px 60px -28px rgba(28,33,53,.35);
+}
+:root[data-theme="dark"]{
+  --bg:#12121C;
+  --surface:#1B1B29;
+  --surface-2:#212133;
+  --surface-3:#2A2A40;
+  --border:#2C2C40;
+  --border-2:#26263A;
+  --primary:#9784F0;
+  --primary-ink:#B0A2F5;
+  --primary-soft:#272348;
+  --primary-soft-2:#2E2954;
+  --blue:#6BA0FF;
+  --blue-soft:#1E2A44;
+  --green:#4FD3A0;
+  --green-soft:#173229;
+  --amber:#F0B54D;
+  --amber-soft:#37290F;
+  --pink:#F07AA8;
+  --pink-soft:#3A1E2B;
+  --ink:#F0F1F8;
+  --ink-2:#D6D8E6;
+  --body:#A8ACC0;
+  --muted:#7E8298;
+  --faint:#5C6076;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 2px 6px rgba(0,0,0,.4),0 14px 30px -18px rgba(0,0,0,.7);
+  --shadow-lg:0 24px 60px -28px rgba(0,0,0,.8);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  background:var(--bg);color:var(--body);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.55;
+  -webkit-font-smoothing:antialiased;font-size:14px;
+}
+a{color:var(--primary);text-decoration:none}
+::selection{background:var(--primary-soft-2)}
+
+/* ---------- Layout ---------- */
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  border-right:1px solid var(--border);background:var(--surface);
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  display:flex;flex-direction:column;
+}
+.sidebar::-webkit-scrollbar{width:8px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px}
+.logo{display:flex;align-items:center;gap:11px;padding:20px 18px 16px;cursor:pointer}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(140deg,#7C6BF0,#6D5AE6);
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 6px 16px -5px rgba(109,90,230,.6);
+}
+.logo-mark svg{width:21px;height:21px}
+.logo-txt .l1{font-size:.82rem;letter-spacing:.02em;font-weight:800;line-height:1.15;color:var(--ink);text-transform:uppercase}
+.logo-txt .l1 b{color:var(--primary);font-weight:800}
+.logo-txt .l2{font-size:.72rem;color:var(--muted);letter-spacing:.01em;font-weight:500;margin-top:1px}
+
+.nav-label{
+  font-size:.64rem;letter-spacing:.14em;font-weight:600;
+  text-transform:uppercase;color:var(--faint);padding:16px 22px 7px;
+}
+.nav-group{padding:0 12px}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;
+  color:var(--body);cursor:pointer;font-size:.86rem;font-weight:500;transition:all .13s ease;margin-bottom:1px;
+}
+.nav-item:hover{background:var(--surface-2);color:var(--ink)}
+.nav-item.active{background:var(--primary-soft);color:var(--primary-ink);font-weight:600}
+.nav-item .ico{width:18px;height:18px;flex:none;color:currentColor;opacity:.85}
+.nav-item.active .ico{opacity:1}
+.nav-item .ico svg{width:100%;height:100%}
+
+.nav-spacer{flex:1;min-height:16px}
+.lighthouse-card{
+  margin:8px 14px 18px;padding:16px;border-radius:14px;
+  background:linear-gradient(160deg,var(--primary-soft),var(--surface));
+  border:1px solid var(--border);
+}
+.lighthouse-card .lh-top{display:flex;align-items:center;gap:10px}
+.lighthouse-card .lh-ico{width:32px;height:32px;color:var(--primary);flex:none}
+.lighthouse-card .lh-title{font-weight:700;color:var(--ink);font-size:.9rem;line-height:1.2}
+.lighthouse-card p{font-size:.76rem;color:var(--muted);margin:9px 0 12px;line-height:1.45}
+.lighthouse-card .lh-btn{
+  display:inline-flex;background:var(--surface);border:1px solid var(--border);
+  color:var(--primary-ink);font-weight:600;font-size:.76rem;padding:7px 14px;border-radius:8px;cursor:pointer;
+  transition:all .13s ease;font-family:inherit;
+}
+.lighthouse-card .lh-btn:hover{border-color:var(--primary);background:var(--primary-soft)}
+
+/* ---------- Main ---------- */
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:16px;padding:12px 28px;
+}
+.mobile-menu{display:none;background:var(--surface);border:1px solid var(--border);border-radius:9px;color:var(--body);width:38px;height:38px;cursor:pointer;place-items:center}
+.search-wrap{flex:1;max-width:600px;margin:0 auto;position:relative}
+.search-wrap input{
+  width:100%;background:var(--surface);border:1px solid var(--border);border-radius:11px;
+  padding:11px 46px 11px 42px;color:var(--ink);font-family:inherit;font-size:.9rem;outline:none;
+  box-shadow:var(--shadow-sm);transition:border-color .15s ease,box-shadow .15s ease;
+}
+.search-wrap input::placeholder{color:var(--faint)}
+.search-wrap input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.search-wrap .s-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint);pointer-events:none}
+.search-wrap .kbd{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  font-size:.68rem;color:var(--muted);font-weight:600;
+  border:1px solid var(--border);border-radius:6px;padding:2px 7px;pointer-events:none;background:var(--surface-2);
+}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+.tb-btn{
+  background:transparent;border:1px solid transparent;border-radius:9px;
+  color:var(--body);cursor:pointer;font-size:.82rem;font-weight:500;
+  padding:8px 12px;display:flex;align-items:center;gap:7px;transition:all .13s ease;font-family:inherit;position:relative;
+}
+.tb-btn:hover{background:var(--surface);border-color:var(--border)}
+.tb-btn svg{width:16px;height:16px}
+.tb-btn.round{width:38px;height:38px;padding:0;justify-content:center;border-radius:50%;border-color:var(--border);background:var(--surface)}
+.tb-btn .badge-num{position:absolute;top:2px;right:4px;background:var(--primary);color:#fff;font-size:.58rem;font-weight:700;min-width:15px;height:15px;border-radius:8px;display:grid;place-items:center;padding:0 3px}
+@media (max-width:960px){ .tb-btn .lbl{display:none} .tb-btn:not(.round){padding:8px} }
+
+/* dropdown panels (search / bookmarks / history) */
+.panel{
+  position:absolute;top:calc(100% + 8px);background:var(--surface);
+  border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow-lg);
+  overflow:hidden;display:none;max-height:64vh;overflow-y:auto;z-index:40;
+}
+.panel.show{display:block}
+#results{left:0;right:0}
+.panel-head{padding:10px 16px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600;border-bottom:1px solid var(--border-2)}
+.result{padding:11px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border-2)}
+.result:last-child{border-bottom:none}
+.result:hover,.result.sel{background:var(--surface-2)}
+.result .r-ico{width:30px;height:30px;border-radius:8px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex:none}
+.result .r-ico svg{width:16px;height:16px}
+.result .r-title{font-weight:600;font-size:.9rem;color:var(--ink)}
+.result .r-sub{font-size:.78rem;color:var(--muted)}
+.result .r-cat{margin-left:auto;font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.result .r-none{color:var(--muted);font-style:italic}
+
+.content{padding:26px 34px 70px;max-width:1300px;width:100%;margin:0 auto}
+
+/* breadcrumb */
+.crumb{font-size:.78rem;color:var(--muted);margin-bottom:18px;font-weight:500}
+.crumb a{color:var(--muted)}
+.crumb a:hover{color:var(--primary)}
+.crumb span{margin:0 7px;opacity:.6}
+.crumb .cur{color:var(--ink);font-weight:600}
+
+/* ---------- Concept page ---------- */
+.concept-grid{display:grid;grid-template-columns:1fr 306px;gap:22px;align-items:start}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);
+}
+
+.concept-head{padding:24px 26px 0;margin-bottom:18px}
+.ch-top{display:flex;align-items:flex-start;gap:18px}
+.concept-icon{
+  width:60px;height:60px;border-radius:15px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--primary-soft-2),var(--primary-soft));color:var(--primary);
+  border:1px solid var(--border);
+}
+.concept-icon svg{width:32px;height:32px}
+.ch-title{flex:1;min-width:0}
+.ch-title h1{font-weight:800;font-size:1.72rem;line-height:1.1;color:var(--ink);display:flex;align-items:center;gap:11px;flex-wrap:wrap;letter-spacing:-.01em}
+.badge{
+  font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;font-weight:700;
+  background:var(--amber-soft);color:var(--amber);
+}
+.badge.beg{background:var(--green-soft);color:var(--green)}
+.badge.adv{background:var(--pink-soft);color:var(--pink)}
+.ch-title .subtitle{color:var(--ink-2);font-size:1.12rem;margin-top:3px;font-weight:600}
+.ch-title .lede{color:var(--body);margin-top:9px;font-size:.94rem;max-width:62ch;line-height:1.55}
+.ch-actions{display:flex;gap:8px;flex:none}
+.act-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
+  color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:all .13s ease;
+}
+.act-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.act-btn.on{color:var(--amber);border-color:var(--amber)}
+.act-btn.on svg{fill:var(--amber)}
+.act-btn svg{width:17px;height:17px}
+.act-btn.wide{width:auto;padding:0 14px;gap:7px;font-weight:600;font-size:.82rem;font-family:inherit}
+
+/* tabs */
+.tabs{display:flex;gap:2px;margin-top:20px;border-top:1px solid var(--border-2);overflow-x:auto}
+.tab{
+  padding:13px 15px;font-size:.85rem;font-weight:500;color:var(--muted);cursor:pointer;
+  border-bottom:2px solid transparent;white-space:nowrap;transition:color .13s ease;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;
+}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--primary-ink);border-bottom-color:var(--primary);font-weight:600}
+
+/* section blocks */
+.block{padding:20px 24px;margin-bottom:14px}
+.block-head{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.block-dot{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center}
+.block-dot svg{width:17px;height:17px}
+.block-dot.purple{background:var(--primary-soft);color:var(--primary)}
+.block-dot.amber{background:var(--amber-soft);color:var(--amber)}
+.block-dot.green{background:var(--green-soft);color:var(--green)}
+.block-dot.blue{background:var(--blue-soft);color:var(--blue)}
+.block-dot.pink{background:var(--pink-soft);color:var(--pink)}
+.block-head h2{font-weight:700;font-size:1.05rem;color:var(--ink)}
+.block p{color:var(--body);font-size:.94rem;line-height:1.6}
+.block .plain{font-size:.98rem;color:var(--ink-2)}
+
+/* imagine + example split layout with illustration */
+.split{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:center}
+@media (max-width:720px){ .split{grid-template-columns:1fr} }
+.imagine-lines{display:flex;flex-direction:column;gap:7px}
+.imagine-lines .il{font-size:.94rem;color:var(--body);line-height:1.5}
+.imagine-lines .il.punch{color:var(--ink);font-weight:600}
+
+/* why it matters */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 26px}
+.why-grid .w{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--body)}
+.why-grid .w .tick{color:var(--green);flex:none;margin-top:2px}
+.why-grid .w .tick svg{width:16px;height:16px}
+@media (max-width:560px){ .why-grid{grid-template-columns:1fr} }
+
+/* ---------- Diagrams ---------- */
+.diagram{
+  background:var(--surface-2);border:1px solid var(--border-2);border-radius:14px;padding:26px 20px;overflow-x:auto;
+}
+.diagram.compact{padding:20px 14px}
+.diagram-cap{text-align:center;color:var(--muted);font-size:.82rem;margin-top:16px;line-height:1.45}
+
+/* figure flow */
+.figflow{display:flex;align-items:flex-start;justify-content:center;gap:0;min-width:min-content}
+.figflow.col{flex-direction:column;align-items:center}
+.fignode{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:96px;text-align:center}
+.fig{
+  width:66px;height:66px;border-radius:16px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);
+}
+.fig.plain-box{border-radius:12px;width:auto;min-width:96px;height:auto;padding:12px 16px}
+.fig svg{width:38px;height:38px}
+.fig.blue{border-color:color-mix(in srgb,var(--blue) 40%,var(--border));background:var(--blue-soft)}
+.fig.green{border-color:color-mix(in srgb,var(--green) 40%,var(--border));background:var(--green-soft)}
+.fig.purple{border-color:color-mix(in srgb,var(--primary) 40%,var(--border));background:var(--primary-soft)}
+.fig.amber{border-color:color-mix(in srgb,var(--amber) 40%,var(--border));background:var(--amber-soft)}
+.fignode .n-label{font-weight:700;font-size:.88rem;color:var(--ink)}
+.fignode .n-sub{font-size:.74rem;color:var(--muted);margin-top:-4px}
+.fig.plain-box .box-label{font-weight:700;font-size:.9rem;color:var(--ink)}
+.fig.hi{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
+
+.figarrow{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:none;min-width:92px;padding-top:14px}
+.figflow.col .figarrow{min-width:0;height:44px;padding-top:0;justify-content:center}
+.figarrow .fa-label{font-size:.68rem;font-weight:600;margin-bottom:6px;text-align:center;line-height:1.3;max-width:120px}
+.figarrow.blue .fa-label{color:var(--blue)}
+.figarrow.green .fa-label{color:var(--green)}
+.figarrow.purple .fa-label{color:var(--primary)}
+.figarrow.gray .fa-label{color:var(--muted)}
+.figarrow svg{width:100%;height:16px}
+.figflow.col .figarrow svg{width:16px;height:100%}
+.figarrow.blue{color:var(--blue)} .figarrow.green{color:var(--green)}
+.figarrow.purple{color:var(--primary)} .figarrow.gray{color:var(--faint)}
+
+/* exchange diagram */
+.exchange{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.xphase{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;min-width:250px;flex:1;box-shadow:var(--shadow-sm)}
+.xphase .xp-title{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:700;text-align:center;margin-bottom:14px}
+.xrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.xrow .xnode{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 10px;font-weight:700;font-size:.82rem;text-align:center;min-width:74px;color:var(--ink)}
+.xmid{flex:1;display:flex;flex-direction:column;gap:8px;padding:0 4px}
+.xarr{display:flex;align-items:center;gap:6px}
+.xarr .xa-lbl{font-size:.68rem;color:var(--primary);flex:1;text-align:center;white-space:nowrap;font-weight:600}
+.xarr svg{width:100%;height:12px;color:var(--faint)}
+
+/* ---------- Right rail ---------- */
+.rail{display:flex;flex-direction:column;gap:14px;position:sticky;top:74px}
+.rail-card{padding:16px 18px}
+.rail-card h3{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-weight:700}
+
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:.74rem;padding:5px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:var(--body);font-weight:500}
+
+.related-list{display:flex;flex-direction:column;gap:1px}
+.related-item{display:flex;align-items:center;gap:11px;padding:9px 8px;border-radius:9px;cursor:pointer;transition:background .13s ease}
+.related-item:hover{background:var(--surface-2)}
+.related-item .ri-ico{width:26px;height:26px;border-radius:7px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex:none}
+.related-item .ri-ico svg{width:14px;height:14px}
+.related-item .ri-name{font-weight:600;font-size:.86rem;flex:1;color:var(--ink)}
+.related-item .ri-arr{color:var(--faint)}
+.related-item .ri-arr svg{width:15px;height:15px}
+
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px}
+.who{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--body);font-weight:500}
+.who .w-ico{width:24px;height:24px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border);color:var(--primary);display:grid;place-items:center;flex:none}
+.who .w-ico svg{width:13px;height:13px}
+
+/* next up */
+.nextup{
+  background:linear-gradient(120deg,var(--primary-soft),var(--surface));
+  border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-top:2px;
+  display:flex;align-items:center;gap:18px;cursor:pointer;transition:border-color .13s ease,box-shadow .13s ease;
+}
+.nextup:hover{border-color:var(--primary);box-shadow:var(--shadow)}
+.nextup .nu-k{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.nextup .nu-title{font-weight:700;font-size:1.1rem;color:var(--primary-ink);margin-top:2px}
+.nextup .nu-blurb{color:var(--body);font-size:.85rem;margin-top:2px}
+.nextup .nu-txt{flex:1}
+.nextup .nu-cta{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--primary);white-space:nowrap;font-size:.88rem}
+.nextup .nu-cta svg{width:16px;height:16px}
+
+/* ---------- Home / Overview ---------- */
+.home-hero{padding:12px 0 26px;max-width:760px}
+.home-hero .eyebrow{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);font-weight:700}
+.home-hero h1{font-weight:800;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.08;margin-top:11px;color:var(--ink);letter-spacing:-.02em}
+.home-hero p{color:var(--body);margin-top:14px;font-size:1.02rem;line-height:1.6;max-width:640px}
+.home-hero .hero-cta{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap}
+.hero-chip{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:9px 16px;font-size:.86rem;font-weight:600;cursor:pointer;transition:all .13s ease;color:var(--ink);box-shadow:var(--shadow-sm)}
+.hero-chip:hover{border-color:var(--primary);color:var(--primary-ink);background:var(--primary-soft)}
+.hero-chip.solid{background:var(--primary);color:#fff;border-color:var(--primary)}
+.hero-chip.solid:hover{background:var(--primary-ink)}
+
+.section-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:30px 0 14px;font-weight:700;display:flex;align-items:center;gap:12px}
+.section-label::after{content:"";flex:1;height:1px;background:var(--border)}
+.section-label .cnt{background:var(--surface-3);color:var(--body);border-radius:999px;padding:2px 9px;font-size:.68rem;letter-spacing:0}
+
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px}
+.map-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color .13s ease,transform .13s ease,box-shadow .13s ease}
+.map-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow)}
+.map-card.soon{opacity:.72;cursor:default}
+.map-card.soon:hover{border-color:var(--border);transform:none;box-shadow:var(--shadow-sm)}
+.map-card .mc-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.map-card .mc-ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);flex:none}
+.map-card .mc-ico svg{width:20px;height:20px}
+.map-card .mc-cat{font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.map-card h3{font-weight:700;font-size:1.06rem;line-height:1.15;color:var(--ink)}
+.map-card p{color:var(--muted);font-size:.83rem;margin-top:4px;line-height:1.4}
+.map-card .soon-tag{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-top:9px;display:inline-block;background:var(--amber-soft);padding:3px 8px;border-radius:6px}
+
+/* glossary */
+.glossary{display:flex;flex-direction:column;gap:1px}
+.gloss-item{display:flex;align-items:baseline;gap:14px;padding:13px 16px;border-radius:10px;cursor:pointer;transition:background .13s ease}
+.gloss-item:hover{background:var(--surface)}
+.gloss-item .g-term{font-weight:700;color:var(--ink);font-size:.98rem;min-width:130px}
+.gloss-item .g-def{color:var(--body);font-size:.88rem}
+
+/* diagrams library */
+.dl-item{margin-bottom:16px}
+.dl-item .dl-title{display:flex;align-items:center;gap:10px;margin-bottom:10px;cursor:pointer}
+.dl-item .dl-title h3{font-weight:700;color:var(--ink);font-size:1rem}
+.dl-item .dl-title .dl-ico{width:28px;height:28px;border-radius:8px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+.dl-item .dl-title .dl-ico svg{width:15px;height:15px}
+.dl-item .dl-title:hover h3{color:var(--primary)}
+
+/* learning path */
+.path-step{display:flex;gap:16px;align-items:stretch}
+.path-rail{display:flex;flex-direction:column;align-items:center;flex:none}
+.path-num{width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;font-size:.82rem;display:grid;place-items:center;flex:none}
+.path-line{width:2px;flex:1;background:var(--border);margin:4px 0}
+.path-body{flex:1;padding-bottom:14px;cursor:pointer}
+.path-body .pb-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;transition:border-color .13s ease;box-shadow:var(--shadow-sm)}
+.path-body:hover .pb-card{border-color:var(--primary)}
+.path-body h3{font-weight:700;color:var(--ink);font-size:1rem}
+.path-body p{color:var(--muted);font-size:.85rem;margin-top:2px}
+
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state .es-ico{width:56px;height:56px;border-radius:16px;background:var(--surface);border:1px solid var(--border);color:var(--faint);display:grid;place-items:center;margin:0 auto 16px}
+.empty-state .es-ico svg{width:28px;height:28px}
+.empty-state h3{color:var(--ink);font-weight:700;font-size:1.1rem}
+
+footer.credit{border-top:1px solid var(--border);padding:26px 0 8px;margin-top:40px;text-align:center}
+footer.credit .related{font-size:.78rem;color:var(--muted);margin-bottom:9px;line-height:2}
+footer.credit .related a{color:var(--primary);font-weight:500}
+footer.credit .meta{font-size:.74rem;color:var(--faint);font-weight:500}
+
+/* ---------- Responsive ---------- */
+.scrim{display:none}
+@media (max-width:1080px){
+  .concept-grid{grid-template-columns:1fr}
+  .rail{position:static}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:262px;z-index:60;transform:translateX(-100%);transition:transform .25s ease}
+  .sidebar.open{transform:translateX(0);box-shadow:var(--shadow-lg)}
+  .scrim{position:fixed;inset:0;background:rgba(20,20,40,.4);z-index:55;display:none}
+  .scrim.show{display:block}
+  .mobile-menu{display:grid}
+  .content{padding:20px 16px 60px}
+  .topbar{padding:11px 14px}
+  .search-wrap{margin:0}
+  .ch-actions{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo" data-go="home">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 2v20M3 7l9 5 9-5"/></svg>
+      </div>
+      <div class="logo-txt">
+        <div class="l1">Bodhi<b>Protocol</b></div>
+        <div class="l2">Capital Markets Atlas</div>
+      </div>
+    </div>
+
+    <div class="nav-label">Explore</div>
+    <div class="nav-group" id="navExplore"></div>
+
+    <div class="nav-label">Learn</div>
+    <div class="nav-group" id="navLearn"></div>
+
+    <div class="nav-spacer"></div>
+    <div class="lighthouse-card">
+      <div class="lh-top">
+        <div class="lh-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h4l1 9H9zM12 2v2M9 13h6l1 7H8zM5 9l2 1M19 9l-2 1M4 14l3 .5M20 14l-3 .5"/></svg>
+        </div>
+        <div class="lh-title">Project Lighthouse</div>
+      </div>
+      <p>Making complex topics simple and visual.</p>
+      <button class="lh-btn" data-go="about">About Project</button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <div class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="search-wrap">
+        <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+        <input type="text" id="search" placeholder="Search any concept… (e.g. CCP, Swap, MT103)" autocomplete="off" spellcheck="false">
+        <span class="kbd">/</span>
+        <div class="panel" id="results"></div>
+      </div>
+      <div class="topbar-actions">
+        <div style="position:relative">
+          <button class="tb-btn" id="bookmarksBtn" title="Bookmarks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span class="lbl">Bookmarks</span>
+            <span class="badge-num" id="bmCount" style="display:none">0</span>
+          </button>
+          <div class="panel" id="bookmarksPanel" style="right:0;min-width:270px"></div>
+        </div>
+        <div style="position:relative">
+          <button class="tb-btn" id="historyBtn" title="History">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l3 2"/></svg>
+            <span class="lbl">History</span>
+          </button>
+          <div class="panel" id="historyPanel" style="right:0;min-width:270px"></div>
+        </div>
+        <button class="tb-btn round" id="themeBtn" title="Toggle theme">
+          <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <main class="content" id="view"></main>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ICONS
+   ========================================================= */
+const I = {
+  overview:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  trading:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',
+  settlement:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M12 3 4 8h16z"/>',
+  clearing:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+  risk:'<path d="M12 2 3 7v6c0 5 3.8 8 9 9 5.2-1 9-4 9-9V7z"/><path d="M12 8v4M12 15v.5"/>',
+  payments:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/>',
+  marketdata:'<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/>',
+  referencedata:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  compliance:'<path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/>',
+  systems:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+  messaging:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  paths:'<circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8"/>',
+  library:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  glossary:'<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  plain:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  imagine:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12c.7.7 1 1.4 1 2h6c0-.6.3-1.3 1-2a7 7 0 0 0-4-12z"/>',
+  example:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',
+  works:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  why:'<path d="M12 2 3 7v6c0 5 3.8 8 9 9 5.2-1 9-4 9-9V7z"/><path d="m9 12 2 2 4-4"/>',
+  tick:'<circle cx="12" cy="12" r="10"/><path d="m8 12 2.5 2.5L16 9"/>',
+  arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  chevR:'<path d="m9 6 6 6-6 6"/>',
+  arrowD:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  bank:'<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M12 3 4 8h16z"/>',
+  doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  swap:'<path d="M7 4 3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8"/>',
+  cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  lighthouse:'<path d="M10 4h4l1 9H9zM12 2v2M9 13h6l1 7H8z"/>',
+};
+function ico(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[name]||I.overview}</svg>`;}
+/* filled figure people & bank for diagrams */
+function figPerson(){return `<svg viewBox="0 0 48 48" fill="currentColor"><circle cx="24" cy="17" r="8.5"/><path d="M9 42a15 15 0 0 1 30 0z"/></svg>`;}
+function figBank(){return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 42h34"/><path d="M11 42V21M20 42V21M28 42V21M37 42V21"/><path d="M24 6 6 16h36z"/></svg>`;}
+function figDoc(){return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h13l9 9v27H14z"/><path d="M27 6v9h9M20 26h12M20 32h8"/></svg>`;}
+function figCash(){return `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="20" rx="3"/><circle cx="24" cy="24" r="5"/></svg>`;}
+const FIGS={person:figPerson,bank:figBank,doc:figDoc,cash:figCash};
+
+/* =========================================================
+   NAV
+   ========================================================= */
+const EXPLORE = [
+  {id:'overview',  name:'Overview',       icon:'overview'},
+  {id:'trading',   name:'Trading',        icon:'trading'},
+  {id:'clearing',  name:'Clearing',       icon:'clearing'},
+  {id:'settlement',name:'Settlement',     icon:'settlement'},
+  {id:'risk',      name:'Risk',           icon:'risk'},
+  {id:'payments',  name:'Payments',       icon:'payments'},
+  {id:'messaging', name:'Messaging',      icon:'messaging'},
+  {id:'marketdata',name:'Market Data',    icon:'marketdata'},
+  {id:'referencedata',name:'Reference Data',icon:'referencedata'},
+  {id:'compliance',name:'Compliance',     icon:'compliance'},
+  {id:'systems',   name:'Systems',        icon:'systems'},
+];
+const LEARN = [
+  {id:'paths',    name:'Learning Paths',  icon:'paths'},
+  {id:'library',  name:'Diagrams Library',icon:'library'},
+  {id:'glossary', name:'Glossary',        icon:'glossary'},
+];
+const CAT_LABEL = Object.fromEntries(EXPLORE.map(c=>[c.id,c.name]));
+const CAT_ICON  = Object.fromEntries(EXPLORE.map(c=>[c.id,c.icon]));
+
+/* =========================================================
+   CONCEPTS — the knowledge graph
+   node fig types: person / bank / doc / cash ; color: blue/green/purple/amber
+   ========================================================= */
+const C = {
+  ccp:{
+    title:'CCP', subtitle:'Central Counterparty', cat:'clearing',
+    difficulty:'Intermediate', time:'45 sec', icon:'bank',
+    lede:'A CCP acts as a central intermediary between buyers and sellers, becoming the buyer to every seller and the seller to every buyer.',
+    plain:'A trusted middleman that stands between buyers and sellers. It guarantees that both sides will fulfil their obligations — so if one party defaults, the market keeps running.',
+    imagine:[
+      ['Two people want to trade with each other, but they don’t fully trust each other.'],
+      ['A trusted bank stands in the middle, so both feel safe to complete the trade.'],
+      ['Now each side only faces the middleman — never a stranger.',true],
+      ['That’s exactly what a CCP does.',true],
+    ],
+    example:'HSBC wants to buy a futures contract from JPMorgan. The CCP becomes the buyer to JPMorgan and the seller to HSBC. Neither bank faces the other anymore — both face the CCP.',
+    works:{type:'figflow',dir:'row',nodes:[
+      {label:'Buyer',sub:'HSBC',fig:'person',color:'blue'},
+      {label:'CCP',sub:'Clearing house',fig:'bank',color:'purple'},
+      {label:'Seller',sub:'JPMorgan',fig:'person',color:'green'},
+    ],arrows:[{l:'Becomes seller to buyer',c:'blue'},{l:'Becomes buyer to seller',c:'green'}],
+    caption:'One trade becomes two — the CCP guarantees performance on both sides.'},
+    exampleDiagram:{type:'figflow',dir:'row',nodes:[
+      {label:'HSBC',sub:'Buyer',fig:'bank',color:'blue',box:true},
+      {label:'CCP',fig:'bank',color:'purple',box:true},
+      {label:'JPMorgan',sub:'Seller',fig:'bank',color:'green',box:true},
+    ],arrows:[{l:'CCP is Seller to HSBC',c:'gray'},{l:'CCP is Buyer to JPMorgan',c:'gray'}]},
+    why:['Reduces counterparty credit risk','Improves transparency','Ensures market stability','Default management','Allows netting of positions'],
+    usedIn:['Derivatives','Futures','Options','Swaps','Securities Lending','Repo','FX Derivatives','OTC Markets'],
+    whoUses:['Trader','Operations','Risk','Compliance','Developer','Business Analyst'],
+    related:['clearing','settlement','margin','novation','netting','waterfall'],
+    next:{id:'clearing',blurb:'Learn how trades are cleared and guaranteed.'},
+  },
+  clearing:{
+    title:'Clearing', subtitle:'From execution to settlement', cat:'clearing',
+    difficulty:'Intermediate', time:'50 sec', icon:'clearing',
+    lede:'Clearing is everything that happens between a trade being agreed and the money and securities actually changing hands.',
+    plain:'The process of confirming a trade, working out who owes what, and preparing it for settlement. It turns a raw “we agreed to trade” into a settlement-ready obligation.',
+    imagine:[
+      ['You and a friend agree to swap a bike for cash.'],
+      ['Before anything moves, someone checks: is the bike real? Is the cash there?'],
+      ['Only once both are confirmed does the swap happen.',true],
+      ['Clearing is that confirmation step — for millions of trades a day.',true],
+    ],
+    example:'A trade in Apple shares is executed on the exchange. Clearing figures out the net position, calculates margin, novates the trade to the CCP, and hands a clean instruction to settlement.',
+    works:{type:'figflow',dir:'row',nodes:[
+      {label:'Execution',fig:'doc',color:'blue',box:true},
+      {label:'Confirmation',fig:'doc',color:'purple',box:true},
+      {label:'Netting',fig:'doc',color:'purple',box:true},
+      {label:'Margin',fig:'cash',color:'amber',box:true},
+      {label:'Settlement',fig:'bank',color:'green',box:true},
+    ],arrows:[{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'}],
+    caption:'Clearing is the bridge between a trade and its final settlement.'},
+    why:['Reduces settlement risk','Nets many trades into few','Applies margin to cover default','Standardises the post-trade flow'],
+    usedIn:['Equities','Futures','Options','Bonds','Repo','FX Derivatives'],
+    whoUses:['Operations','Risk','Trader','Business Analyst','Tester'],
+    related:['ccp','settlement','netting','margin','novation','tradelifecycle'],
+    next:{id:'settlement',blurb:'See what happens on settlement day.'},
+  },
+  settlement:{
+    title:'Settlement', subtitle:'The moment assets change hands', cat:'settlement',
+    difficulty:'Beginner', time:'45 sec', icon:'settlement',
+    lede:'Settlement is the final step where securities move to the buyer and cash moves to the seller — the trade is truly done.',
+    plain:'The exchange of securities for cash that completes a trade. Until settlement happens, a trade is just a promise. After it, ownership has actually transferred.',
+    imagine:[
+      ['You buy a coffee. You hand over cash.'],
+      ['At the same instant, the barista hands you the cup.'],
+      ['Neither of you is left waiting or exposed.',true],
+      ['Settlement does that for trades — cash for asset, at the same moment.',true],
+    ],
+    example:'You buy 100 Tesla shares on Monday (T). On Wednesday (T+2), your cash leaves your account and the 100 shares arrive — delivery versus payment, so neither side can be short-changed.',
+    works:{type:'figflow',dir:'col',nodes:[
+      {label:'Trade agreed',sub:'T',fig:'doc',color:'blue',box:true},
+      {label:'Instructions matched',fig:'doc',color:'purple',box:true},
+      {label:'DvP exchange',sub:'cash ↔ securities',fig:'cash',color:'amber',box:true},
+      {label:'Ownership updated',sub:'T+2',fig:'bank',color:'green',box:true},
+    ],arrows:[{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'}],
+    caption:'Delivery versus Payment: securities and cash move together, or not at all.'},
+    why:['Completes the trade','Transfers legal ownership','DvP removes principal risk','Feeds custody and reporting'],
+    usedIn:['Equities','Bonds','FX','Derivatives','Treasury','Repo'],
+    whoUses:['Operations','Custodian','Business Analyst','Risk','Tester'],
+    related:['clearing','dvp','t2','custody','cls','fail'],
+    next:{id:'dvp',blurb:'Understand Delivery versus Payment.'},
+  },
+  tradelifecycle:{
+    title:'Trade Lifecycle', subtitle:'Order to reporting, end to end', cat:'trading',
+    difficulty:'Beginner', time:'60 sec', icon:'trading',
+    lede:'Every trade travels the same road — from a client’s decision to buy, all the way to regulatory reporting.',
+    plain:'The full journey of a trade through the bank: capture, execution, confirmation, clearing, settlement, custody, and reporting. Each stage hands off to the next.',
+    imagine:[
+      ['A parcel is ordered, packed, shipped, tracked, and delivered.'],
+      ['Every stage has a team, a checkpoint, and a handover.'],
+      ['If one stage breaks, the whole chain stalls.',true],
+      ['A trade moves through the bank exactly the same way.',true],
+    ],
+    example:'A fund manager clicks BUY on 1m shares. The order is captured, routed, executed, confirmed, cleared through the CCP, settled T+2, held in custody, and reported to the regulator — all traceable.',
+    works:{type:'figflow',dir:'col',nodes:[
+      {label:'Client',fig:'person',color:'blue',box:true},
+      {label:'Order',fig:'doc',color:'purple',box:true},
+      {label:'Execution',fig:'trading',color:'purple',box:true},
+      {label:'Confirmation',fig:'doc',color:'purple',box:true},
+      {label:'Clearing',fig:'bank',color:'purple',box:true},
+      {label:'Settlement',fig:'bank',color:'amber',box:true},
+      {label:'Custody',fig:'bank',color:'green',box:true},
+      {label:'Reporting',fig:'doc',color:'green',box:true},
+    ],arrows:[{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'}],
+    caption:'Click any stage in the sidebar to explore it in depth.'},
+    why:['One mental model for the whole bank','Shows where systems hand off','Explains where breaks happen','Foundation for every ops role'],
+    usedIn:['Equities','Bonds','FX','Derivatives','Every asset class'],
+    whoUses:['Business Analyst','Operations','Developer','Tester','Trader'],
+    related:['oms','clearing','settlement','custody','execution','regreporting'],
+    next:{id:'clearing',blurb:'Zoom into clearing — the guarantee step.'},
+  },
+  swap:{
+    title:'Swap', subtitle:'Exchanging two streams of cashflows', cat:'trading',
+    difficulty:'Intermediate', time:'55 sec', icon:'swap',
+    lede:'A swap is a contract to exchange one stream of payments for another — most commonly, a fixed rate for a floating rate.',
+    plain:'Two parties agree to swap cashflows over time. In an interest rate swap, one pays a fixed rate and receives a floating rate; the other does the reverse. No principal changes hands — only the interest streams.',
+    imagine:[
+      ['You have a variable-rate mortgage; your neighbour has a fixed one.'],
+      ['You crave predictability; they’d gamble on rates falling.'],
+      ['So you agree to cover each other’s payments.',true],
+      ['That swap of payment streams is exactly an interest rate swap.',true],
+    ],
+    example:'A company with a floating-rate loan fears rates rising. It enters a swap: it pays a fixed 4% to a bank and receives floating in return. Its loan cost is now effectively locked at 4%.',
+    works:{type:'exchange',phases:[
+      {title:'Every period',left:'Party A',right:'Party B',forward:'Pays fixed 4%',back:'Pays floating (SOFR)'},
+    ],caption:'Only the interest cashflows are exchanged — the notional principal never moves.'},
+    why:['Hedges interest-rate risk','Converts fixed ↔ floating','Huge, liquid OTC market','Cleared through CCPs'],
+    usedIn:['Rates','Credit','FX','Commodities','OTC Markets'],
+    whoUses:['Trader','Risk','Operations','Business Analyst','Developer'],
+    related:['ccp','margin','collateral','fixedincome','fpml'],
+    next:{id:'repo',blurb:'See another cashflow-driven product — the repo.'},
+  },
+  repo:{
+    title:'Repo', subtitle:'Repurchase Agreement', cat:'trading',
+    difficulty:'Intermediate', time:'50 sec', icon:'cash',
+    lede:'A repo is a short-term loan of cash secured against a bond — sell now, buy it back tomorrow at a slightly higher price.',
+    plain:'One party sells a bond for cash today and agrees to repurchase it later for a bit more. Economically it’s a secured loan: the bond is collateral, and the price difference is the interest.',
+    imagine:[
+      ['You need cash overnight. You own a valuable watch.'],
+      ['You sell the watch to a friend, promising to buy it back tomorrow.'],
+      ['Tomorrow you pay slightly more — that extra is the interest.',true],
+      ['That’s a repo: borrow cash, pledge a bond, buy it back.',true],
+    ],
+    example:'Bank A needs overnight funding. It sells a government bond to Bank B for cash today, and buys it back tomorrow for cash plus a small interest amount. The bond secured the loan.',
+    works:{type:'exchange',phases:[
+      {title:'Today',left:'Bank A',right:'Bank B',forward:'Government bond',back:'Cash'},
+      {title:'Tomorrow',left:'Bank A',right:'Bank B',forward:'Cash + interest',back:'Government bond'},
+    ],caption:'One picture, never forgotten: the bond leaves and returns; cash returns with interest.'},
+    why:['Cheap, secured short-term funding','Backbone of money markets','Central bank policy tool','Low risk — backed by collateral'],
+    usedIn:['Money Markets','Treasury','Fixed Income','Securities Financing'],
+    whoUses:['Trader','Treasury','Operations','Risk','Business Analyst'],
+    related:['collateral','settlement','margin','fixedincome','moneymarkets'],
+    next:{id:'collateral',blurb:'Explore collateral — the assets that secure loans.'},
+  },
+  fxspot:{
+    title:'FX Spot', subtitle:'Exchanging currency at today’s price', cat:'trading',
+    difficulty:'Beginner', time:'40 sec', icon:'swap',
+    lede:'An FX spot trade is a straightforward swap of one currency for another at the current rate, settling in two days.',
+    plain:'You agree an exchange rate today and swap the two currencies shortly after — usually T+2. It’s the simplest, most liquid FX trade: no options, no forwards, just today’s price.',
+    imagine:[
+      ['You’re at an airport currency desk.'],
+      ['You agree a rate and hand over your pounds.'],
+      ['You walk away with euros — done.',true],
+      ['FX spot is that, at institutional scale, settling in two days.',true],
+    ],
+    example:'A treasurer needs euros to pay a supplier. She agrees EUR/USD at 1.08 today. Two days later, dollars leave and euros arrive at that locked rate.',
+    works:{type:'figflow',dir:'col',nodes:[
+      {label:'Today',sub:'agree the price',fig:'doc',color:'purple',box:true},
+      {label:'T+2',sub:'exchange currencies',fig:'cash',color:'amber',box:true},
+      {label:'Done',fig:'bank',color:'green',box:true},
+    ],arrows:[{l:'',c:'gray'},{l:'',c:'gray'}],
+    caption:'Rate is fixed today; the two currencies change hands two days later.'},
+    why:['Most liquid market on earth','Simple, transparent pricing','Foundation for all FX products','24-hour global trading'],
+    usedIn:['FX','Treasury','Corporate Payments','Trading'],
+    whoUses:['Trader','Treasury','Operations','Business Analyst'],
+    related:['settlement','swift','cls','swap'],
+    next:{id:'settlement',blurb:'Learn how the two currencies actually settle.'},
+  },
+  oms:{
+    title:'OMS', subtitle:'Order Management System', cat:'trading',
+    difficulty:'Beginner', time:'45 sec', icon:'systems',
+    lede:'An OMS is the system that captures, tracks, and manages orders from the moment a trader decides to trade.',
+    plain:'The trader’s cockpit. It records the order, checks limits and compliance, routes it for execution, and tracks its status. Every order lives in the OMS from birth to fill.',
+    imagine:[
+      ['A restaurant kitchen needs to track every order.'],
+      ['Which table, what dish, is it cooking, is it served?'],
+      ['One board shows the state of everything.',true],
+      ['An OMS is that order board — for trades.',true],
+    ],
+    example:'A portfolio manager decides to buy 50,000 shares. The OMS captures the order, runs a compliance check, splits it, and sends it to the market for execution — showing live status throughout.',
+    works:{type:'figflow',dir:'row',nodes:[
+      {label:'Capture',fig:'doc',color:'blue',box:true},
+      {label:'Compliance',fig:'doc',color:'purple',box:true},
+      {label:'Route',fig:'systems',color:'purple',box:true},
+      {label:'Track fills',fig:'trading',color:'green',box:true},
+    ],arrows:[{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'}],
+    caption:'The OMS is the single source of truth for an order’s lifecycle.'},
+    why:['Central record of every order','Enforces limits & compliance','Feeds execution and clearing','Enables real-time tracking'],
+    usedIn:['Equities','Fixed Income','FX','Derivatives'],
+    whoUses:['Trader','Developer','Business Analyst','Compliance','Tester'],
+    related:['fix','execution','tradelifecycle','order'],
+    next:{id:'fix',blurb:'See how the OMS talks to the market — FIX.'},
+  },
+  margin:{
+    title:'Margin', subtitle:'Collateral that covers potential loss', cat:'risk',
+    difficulty:'Intermediate', time:'50 sec', icon:'risk',
+    lede:'Margin is money or assets posted upfront and topped up daily to cover the risk a position could lose value.',
+    plain:'A safety deposit against a trade. Initial margin covers a sudden move; variation margin is exchanged daily as prices move. If you can’t meet a margin call, your position is closed out.',
+    imagine:[
+      ['You rent an expensive tool. The shop asks for a deposit.'],
+      ['If you damage it, the deposit covers the loss.'],
+      ['Each day it looks riskier, they ask for a bit more.',true],
+      ['Margin is that deposit — sized to the risk, every single day.',true],
+    ],
+    example:'A trader is long futures. The market drops. The CCP issues a variation margin call for the day’s loss; the trader must post cash by morning or the position is liquidated.',
+    works:{type:'figflow',dir:'row',nodes:[
+      {label:'Open position',fig:'trading',color:'blue',box:true},
+      {label:'Initial margin',fig:'cash',color:'purple',box:true},
+      {label:'Daily variation',fig:'cash',color:'amber',box:true},
+      {label:'Return on close',fig:'cash',color:'green',box:true},
+    ],arrows:[{l:'post',c:'gray'},{l:'call / return',c:'gray'},{l:'',c:'gray'}],
+    caption:'Initial margin cushions a shock; variation margin settles today’s gains and losses.'},
+    why:['Covers counterparty default','Marks risk to market daily','Enforced by the CCP','Prevents loss build-up'],
+    usedIn:['Futures','Options','Swaps','Repo','Securities Lending'],
+    whoUses:['Risk','Operations','Trader','Business Analyst'],
+    related:['ccp','collateral','clearing','counterparty','waterfall'],
+    next:{id:'collateral',blurb:'See the wider world of collateral.'},
+  },
+  collateral:{
+    title:'Collateral', subtitle:'Assets pledged to secure exposure', cat:'risk',
+    difficulty:'Intermediate', time:'45 sec', icon:'risk',
+    lede:'Collateral is high-quality assets — cash or bonds — handed over to protect the other side if you default.',
+    plain:'Security against an obligation. If you fail to pay, the counterparty keeps the collateral. Good collateral (cash, government bonds) is safe and liquid; riskier assets get a “haircut” — valued below face.',
+    imagine:[
+      ['You borrow a friend’s car for the week.'],
+      ['They hold your bike until you return it.'],
+      ['If you vanish, they keep the bike.',true],
+      ['Collateral is that security — sized, valued, sometimes discounted.',true],
+    ],
+    example:'A fund posts government bonds as collateral for a derivatives position. Because prices move, the collateral is revalued daily and topped up or returned as the exposure changes.',
+    works:{type:'figflow',dir:'row',nodes:[
+      {label:'Exposure',fig:'trading',color:'blue',box:true},
+      {label:'Post collateral',fig:'cash',color:'purple',box:true},
+      {label:'Haircut applied',fig:'doc',color:'amber',box:true},
+      {label:'Revalue daily',fig:'trading',color:'green',box:true},
+    ],arrows:[{l:'',c:'gray'},{l:'',c:'gray'},{l:'',c:'gray'}],
+    caption:'Collateral is marked to market daily and adjusted with margin calls.'},
+    why:['Secures against default','Enables cheaper funding','Revalued to stay adequate','Core to repo & derivatives'],
+    usedIn:['Repo','Derivatives','Securities Lending','Margin'],
+    whoUses:['Risk','Operations','Treasury','Business Analyst'],
+    related:['margin','repo','ccp','counterparty','settlement'],
+    next:{id:'margin',blurb:'See how collateral is called as margin daily.'},
+  },
+  novation:{
+    title:'Novation', subtitle:'Replacing one counterparty with another', cat:'clearing',
+    difficulty:'Advanced', time:'45 sec', icon:'clearing',
+    lede:'Novation legally tears up the original contract between two parties and replaces it with new contracts facing the CCP.',
+    plain:'When a trade is cleared, the bilateral contract between buyer and seller is replaced by two new contracts — each party now faces the CCP. Old obligation extinguished; new ones created.',
+    imagine:[
+      ['You lend a book to a friend, who owes you a return.'],
+      ['A librarian steps in and formally takes over the promise.'],
+      ['Now you’re owed by the library, not your friend.',true],
+      ['Novation is that legal substitution of who owes whom.',true],
+    ],
+    example:'HSBC and JPMorgan agree a swap. On clearing, novation replaces it: HSBC now has a contract with the CCP, and JPMorgan has a separate contract with the CCP. The original trade no longer exists.',
+    works:{type:'figflow',dir:'row',nodes:[
+      {label:'HSBC ↔ JPM',sub:'original',fig:'doc',color:'blue',box:true},
+      {label:'Novation',fig:'clearing',color:'purple',box:true},
+      {label:'HSBC ↔ CCP ↔ JPM',sub:'two new contracts',fig:'bank',color:'green',box:true},
+    ],arrows:[{l:'on clearing',c:'gray'},{l:'',c:'gray'}],
+    caption:'One contract is legally extinguished and replaced by two facing the CCP.'},
+    why:['Legal basis for central clearing','Enables netting and guarantee','Cleanly transfers risk','Recognised in law'],
+    usedIn:['Derivatives','Swaps','Repo','OTC Markets'],
+    whoUses:['Risk','Legal','Operations','Business Analyst'],
+    related:['ccp','clearing','netting','margin'],
+    next:{id:'netting',blurb:'See how novation enables netting.'},
+  },
+  netting:{
+    title:'Netting', subtitle:'Collapsing many obligations into one', cat:'clearing',
+    difficulty:'Intermediate', time:'40 sec', icon:'clearing',
+    lede:'Netting offsets what you owe against what you’re owed, so only the net difference actually settles.',
+    plain:'Instead of settling every trade individually, obligations in the same direction are combined. If you owe 100 and are owed 70, you simply pay 30 — fewer payments, less risk, less collateral.',
+    imagine:[
+      ['You owe a friend $100; they owe you $70.'],
+      ['You could exchange two payments…'],
+      ['…or one of you just pays the $30 difference.',true],
+      ['Netting scales that idea across millions of trades.',true],
+    ],
+    example:'A dealer has 500 trades in one bond with a CCP. Rather than settling all 500, netting reduces them to a single net position — one delivery, one payment.',
+    works:{type:'figflow',dir:'row',nodes:[
+      {label:'500 trades',fig:'doc',color:'blue',box:true},
+      {label:'Netting',fig:'clearing',color:'purple',box:true},
+      {label:'1 net obligation',fig:'cash',color:'green',box:true,hi:true},
+    ],arrows:[{l:'offset',c:'gray'},{l:'',c:'gray'}],
+    caption:'Fewer settlements means lower operational risk and less liquidity tied up.'},
+    why:['Slashes number of settlements','Frees up liquidity','Reduces settlement risk','Lowers collateral needs'],
+    usedIn:['Clearing','Equities','Derivatives','FX','Repo'],
+    whoUses:['Operations','Risk','Business Analyst','Developer'],
+    related:['ccp','clearing','novation','settlement','margin'],
+    next:{id:'settlement',blurb:'Follow the netted obligation into settlement.'},
+  },
+  mt103:{
+    title:'MT103', subtitle:'The single customer credit transfer', cat:'payments',
+    difficulty:'Beginner', time:'45 sec', icon:'doc',
+    lede:'An MT103 is the SWIFT message a bank sends to move money from one customer to another across borders.',
+    plain:'A standard SWIFT payment instruction. When your bank wires money abroad, it sends an MT103 telling the receiving bank who to pay, how much, in what currency, and who ordered it.',
+    imagine:[
+      ['You want to send money to someone in another country.'],
+      ['Your bank can’t just hand them cash directly.'],
+      ['So it sends a precise, structured instruction through the network.',true],
+      ['That instruction is an MT103.',true],
+    ],
+    example:'A customer in London pays a supplier in Tokyo. The London bank sends an MT103: ordering customer, beneficiary, amount, currency, charges. The Tokyo bank reads it and credits the supplier.',
+    works:{type:'figflow',dir:'col',nodes:[
+      {label:'Ordering bank',sub:'sends MT103',fig:'bank',color:'blue',box:true},
+      {label:'SWIFT network',fig:'systems',color:'purple',box:true},
+      {label:'Beneficiary bank',sub:'credits customer',fig:'bank',color:'green',box:true},
+    ],arrows:[{l:'',c:'gray'},{l:'',c:'gray'}],
+    caption:'Key fields — :50 ordering customer · :59 beneficiary · :32A value date, currency, amount.'},
+    why:['Standardises cross-border payments','Machine-readable, unambiguous','Auditable end to end','Backbone of correspondent banking'],
+    usedIn:['Payments','Treasury','Correspondent Banking','Cash Management'],
+    whoUses:['Operations','Business Analyst','Developer','Compliance','Tester'],
+    related:['swift','iso20022','settlement','fix'],
+    next:{id:'swift',blurb:'Step back and see the SWIFT network.'},
+  },
+  swift:{
+    title:'SWIFT', subtitle:'The global banking messaging network', cat:'payments',
+    difficulty:'Beginner', time:'45 sec', icon:'messaging',
+    lede:'SWIFT is the secure network banks use to send each other payment and securities messages worldwide.',
+    plain:'A cooperative that runs the messaging rails connecting 11,000+ institutions. SWIFT doesn’t move money itself — it carries the standardised instructions (like MT103) that tell banks to move it.',
+    imagine:[
+      ['Think of a global postal service — but only for banks.'],
+      ['Every member has a unique address (a BIC code).'],
+      ['Messages arrive secure, structured, and traceable.',true],
+      ['That trusted network is SWIFT.',true],
+    ],
+    example:'A bank in Mumbai needs to pay a bank in New York. It addresses a message to the New York bank’s BIC and sends it over SWIFT. The instruction arrives securely; settlement happens through their accounts.',
+    works:{type:'figflow',dir:'row',nodes:[
+      {label:'Bank A',sub:'BIC',fig:'bank',color:'blue',box:true},
+      {label:'SWIFT',sub:'secure rails',fig:'messaging',color:'purple',box:true},
+      {label:'Bank B',sub:'BIC',fig:'bank',color:'green',box:true},
+    ],arrows:[{l:'message',c:'gray'},{l:'message',c:'gray'}],
+    caption:'SWIFT carries the instructions; the actual cash moves via banks’ accounts.'},
+    why:['Global reach, one standard','Secure and resilient','Enables correspondent banking','Carries MT & ISO 20022'],
+    usedIn:['Payments','Settlement','Treasury','Trade Finance'],
+    whoUses:['Operations','Compliance','Business Analyst','Developer'],
+    related:['mt103','iso20022','settlement','cls'],
+    next:{id:'mt103',blurb:'Look inside the message it carries — MT103.'},
+  },
+  fix:{
+    title:'FIX', subtitle:'Financial Information eXchange protocol', cat:'messaging',
+    difficulty:'Beginner', time:'50 sec', icon:'messaging',
+    lede:'FIX is the common language trading systems use to talk to each other — think of it as WhatsApp for trading machines.',
+    plain:'A standard electronic messaging protocol for real-time trading. Instead of humans phoning each other, trading systems send structured FIX messages: New Order, Cancel, Replace, Execution Report, Reject.',
+    imagine:[
+      ['Imagine trading floors phoning every order in by voice.'],
+      ['Slow, error-prone, impossible at scale.'],
+      ['Now the systems text each other in one shared language.',true],
+      ['That shared language is FIX.',true],
+    ],
+    example:'A buy-side firm sends a New Order Single (35=D) to its broker. The broker’s system replies with an Execution Report (35=8) confirming the fill — all in milliseconds, no human involved.',
+    works:{type:'figflow',dir:'row',nodes:[
+      {label:'Buy-side',fig:'systems',color:'blue',box:true},
+      {label:'FIX message',sub:'New Order',fig:'messaging',color:'purple',box:true},
+      {label:'Broker',fig:'systems',color:'green',box:true},
+    ],arrows:[{l:'sends',c:'gray'},{l:'routes to market',c:'gray'}],
+    caption:'Systems exchange Buy, Sell, Cancel, Replace, Execution, Reject — as structured messages.'},
+    why:['Real-time electronic trading','Vendor-neutral standard','Millisecond order flow','Underpins global markets'],
+    usedIn:['Equities','Futures','Options','FX','Execution'],
+    whoUses:['Developer','Trader','Business Analyst','Tester','Operations'],
+    related:['oms','execution','swift','order'],
+    next:{id:'mt103',blurb:'Compare with MT103 — the message that moves money.'},
+  },
+  dvp:{
+    title:'DvP', subtitle:'Delivery versus Payment', cat:'settlement',
+    difficulty:'Beginner', time:'35 sec', icon:'settlement',
+    lede:'DvP links delivery of securities to payment of cash so that one never happens without the other.',
+    plain:'A settlement rule: the securities are delivered only if the cash is paid, and vice versa — simultaneously. It removes the risk of paying and getting nothing back, or delivering and never being paid.',
+    imagine:[
+      ['Two people swap a phone for cash in a crowded market.'],
+      ['Neither wants to hand over first and get robbed.'],
+      ['So they release both at exactly the same instant.',true],
+      ['DvP builds that simultaneity into settlement systems.',true],
+    ],
+    example:'On settlement day, the depository moves the shares to the buyer at the exact moment the payment system debits the cash. If either leg fails, both are cancelled.',
+    works:{type:'exchange',phases:[
+      {title:'Same instant',left:'Buyer',right:'Seller',forward:'Cash',back:'Securities'},
+    ],caption:'Both legs settle together, or neither does — eliminating principal risk.'},
+    why:['Removes principal risk','Synchronises the two legs','Global settlement standard','Protects both sides'],
+    usedIn:['Equities','Bonds','Settlement','Custody'],
+    whoUses:['Operations','Custodian','Business Analyst','Risk'],
+    related:['settlement','cls','t2','custody','fail'],
+    next:{id:'settlement',blurb:'Zoom back out to settlement.'},
+  },
+};
+
+/* concepts referenced but not yet authored */
+const STUBS = {
+  waterfall:'Default Waterfall', order:'Order Capture', execution:'Trade Execution',
+  custody:'Custody', t2:'T+2 Settlement', cls:'CLS', fail:'Settlement Fail',
+  regreporting:'Regulatory Reporting', iso20022:'ISO 20022', fpml:'FpML',
+  fixedincome:'Fixed Income', moneymarkets:'Money Markets', counterparty:'Counterparty Risk',
+};
+const conceptName = id => (C[id] && C[id].title) || STUBS[id] || id;
+const conceptIcon = id => (C[id] && C[id].icon) || 'overview';
+
+/* learning paths */
+const PATHS = {
+  title:'The Trade Lifecycle Path',
+  intro:'The single most useful mental model for a new joiner. Follow it in order — each concept sets up the next.',
+  steps:['tradelifecycle','oms','fix','clearing','ccp','novation','netting','margin','settlement','dvp'],
+};
+
+/* =========================================================
+   DIAGRAM RENDERERS
+   ========================================================= */
+function arrowSVG(dir){
+  return dir==='col'
+    ? `<svg viewBox="0 0 16 44" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"><path d="M8 2v34" stroke-dasharray="4 4"/><path d="M3 32l5 6 5-6" stroke-dasharray="0"/></svg>`
+    : `<svg viewBox="0 0 92 16" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h78" stroke-dasharray="4 4"/><path d="M78 3l6 5-6 5" stroke-dasharray="0"/></svg>`;
+}
+function renderFigFlow(d,compact){
+  const col = d.dir==='col';
+  let html = `<div class="figflow ${col?'col':''}">`;
+  d.nodes.forEach((n,i)=>{
+    const figFn = FIGS[n.fig];
+    const inner = n.box
+      ? `<div class="fig plain-box ${n.color||''} ${n.hi?'hi':''}">${figFn?`<span style="display:block;width:34px;height:34px;margin:0 auto 6px">${figFn()}</span>`:''}<span class="box-label">${n.label}</span>${n.sub?`<span class="n-sub" style="display:block;margin-top:2px">${n.sub}</span>`:''}</div>`
+      : `<div class="fig ${n.color||''} ${n.hi?'hi':''}">${figFn?figFn():''}</div><div class="n-label">${n.label}</div>${n.sub?`<div class="n-sub">${n.sub}</div>`:''}`;
+    html += `<div class="fignode">${inner}</div>`;
+    if(i<d.nodes.length-1){
+      const a = d.arrows ? d.arrows[i] : null;
+      const lbl = a && a.l ? a.l : '';
+      const c = a && a.c ? a.c : 'gray';
+      html += `<div class="figarrow ${c}">${!col&&lbl?`<span class="fa-label">${lbl}</span>`:''}${arrowSVG(col?'col':'row')}</div>`;
+    }
+  });
+  html += `</div>`;
+  return html;
+}
+function renderExchange(d){
+  const arrR = `<svg viewBox="0 0 60 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h50" stroke-dasharray="4 3"/><path d="M48 2l6 4-6 4" stroke-dasharray="0"/></svg>`;
+  const arrL = `<svg viewBox="0 0 60 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M58 6H8" stroke-dasharray="4 3"/><path d="M12 2 6 6l6 4" stroke-dasharray="0"/></svg>`;
+  let html = `<div class="exchange">`;
+  d.phases.forEach(p=>{
+    html += `<div class="xphase"><div class="xp-title">${p.title}</div><div class="xrow">
+      <div class="xnode">${p.left}</div>
+      <div class="xmid">
+        <div class="xarr"><span class="xa-lbl">${p.forward}</span></div>
+        <div class="xarr">${arrR}</div>
+        <div class="xarr">${arrL}</div>
+        <div class="xarr"><span class="xa-lbl">${p.back}</span></div>
+      </div>
+      <div class="xnode">${p.right}</div>
+    </div></div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+function renderDiagram(d,compact){
+  const inner = d.type==='exchange' ? renderExchange(d) : renderFigFlow(d,compact);
+  return `<div class="diagram ${compact?'compact':''}">${inner}${d.caption&&!compact?`<div class="diagram-cap">${d.caption}</div>`:''}</div>`;
+}
+
+/* =========================================================
+   CONCEPT PAGE
+   ========================================================= */
+const TABS = [
+  {k:'overview',label:'Overview'},
+  {k:'works',label:'How it Works'},
+  {k:'example',label:'Example'},
+  {k:'why',label:'Why it Matters'},
+  {k:'related',label:'Related'},
+];
+function badgeClass(diff){ return diff==='Beginner'?'beg':diff==='Advanced'?'adv':''; }
+
+function renderConcept(id){
+  const c = C[id];
+  if(!c) return renderHome();
+
+  const imagine = c.imagine.map(([t,punch])=>`<div class="il ${punch?'punch':''}">${t}</div>`).join('');
+  const why = c.why.map(w=>`<div class="w"><span class="tick">${ico('tick')}</span><span>${w}</span></div>`).join('');
+  const usedIn = c.usedIn.map(t=>`<span class="tag">${t}</span>`).join('');
+  const whoUses = c.whoUses.map(r=>`<div class="who"><span class="w-ico">${ico('user')}</span>${r}</div>`).join('');
+  const related = c.related.map(rid=>`<div class="related-item" data-go="${rid}"><span class="ri-ico">${ico(conceptIcon(rid))}</span><span class="ri-name">${conceptName(rid)}</span><span class="ri-arr">${ico('chevR')}</span></div>`).join('');
+  const tabs = TABS.map((t,i)=>`<button class="tab ${i===0?'active':''}" data-tab="sec-${t.k}">${t.label}</button>`).join('');
+  const bookmarked = isBookmarked(id);
+  const exampleDiag = c.exampleDiagram ? renderDiagram(c.exampleDiagram) : '';
+
+  return `
+  <div class="crumb"><a data-go="home">Home</a><span>›</span><a data-go="cat:${c.cat}">${CAT_LABEL[c.cat]}</a><span>›</span><span class="cur">${c.title}</span></div>
+
+  <div class="concept-grid">
+    <div class="concept-main">
+      <div class="card concept-head">
+        <div class="ch-top">
+          <div class="concept-icon">${ico(c.icon)}</div>
+          <div class="ch-title">
+            <h1>${c.title} <span class="badge ${badgeClass(c.difficulty)}">${c.difficulty}</span></h1>
+            <div class="subtitle">${c.subtitle}</div>
+            <p class="lede">${c.lede}</p>
+          </div>
+          <div class="ch-actions">
+            <button class="act-btn ${bookmarked?'on':''}" id="bmToggle" title="Bookmark">
+              <svg viewBox="0 0 24 24" fill="${bookmarked?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="act-btn wide" id="copyLink" title="Copy link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+              <span>Copy link</span>
+            </button>
+          </div>
+        </div>
+        <div class="tabs">${tabs}</div>
+      </div>
+
+      <div class="card block" id="sec-overview">
+        <div class="block-head"><span class="block-dot purple">${ico('plain')}</span><h2>Plain English</h2></div>
+        <p class="plain">${c.plain}</p>
+      </div>
+
+      <div class="card block">
+        <div class="block-head"><span class="block-dot amber">${ico('imagine')}</span><h2>Imagine This</h2></div>
+        <div class="split">
+          <div class="imagine-lines">${imagine}</div>
+          ${renderDiagram(c.works, true)}
+        </div>
+      </div>
+
+      <div class="card block" id="sec-example">
+        <div class="block-head"><span class="block-dot green">${ico('example')}</span><h2>Trading Example</h2></div>
+        <p style="margin-bottom:${exampleDiag?'16px':'0'}">${c.example}</p>
+        ${exampleDiag}
+      </div>
+
+      <div class="card block" id="sec-works">
+        <div class="block-head"><span class="block-dot blue">${ico('works')}</span><h2>How it Works</h2></div>
+        ${renderDiagram(c.works)}
+      </div>
+
+      <div class="card block" id="sec-why">
+        <div class="block-head"><span class="block-dot pink">${ico('why')}</span><h2>Why it Matters</h2></div>
+        <div class="why-grid">${why}</div>
+      </div>
+
+      <div class="nextup" data-go="${c.next.id}" id="sec-related">
+        <div class="nu-txt">
+          <div class="nu-k">Next up</div>
+          <div class="nu-title">${conceptName(c.next.id)}</div>
+          <div class="nu-blurb">${c.next.blurb}</div>
+        </div>
+        <div class="nu-cta">Explore ${ico('arrowR')}</div>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <div class="card rail-card">
+        <h3>How it Works</h3>
+        ${renderDiagram(c.works, true)}
+      </div>
+      <div class="card rail-card">
+        <h3>Used In</h3>
+        <div class="tags">${usedIn}</div>
+      </div>
+      <div class="card rail-card">
+        <h3>Related Concepts</h3>
+        <div class="related-list">${related}</div>
+      </div>
+      <div class="card rail-card">
+        <h3>Who Uses This?</h3>
+        <div class="who-grid">${whoUses}</div>
+      </div>
+    </aside>
+  </div>
+  ${footer()}`;
+}
+
+/* =========================================================
+   HOME / CATEGORY / LEARN PAGES
+   ========================================================= */
+function mapCard(id){
+  const c = C[id];
+  return `<div class="map-card" data-go="${id}">
+    <div class="mc-top"><span class="mc-ico">${ico(c.icon)}</span><span class="mc-cat">${CAT_LABEL[c.cat]}</span></div>
+    <h3>${c.title}</h3><p>${c.subtitle}</p>
+  </div>`;
+}
+function stubCard(id){
+  return `<div class="map-card soon">
+    <div class="mc-top"><span class="mc-ico">${ico('overview')}</span><span class="mc-cat">Coming soon</span></div>
+    <h3>${STUBS[id]}</h3><span class="soon-tag">In the works</span>
+  </div>`;
+}
+function renderHome(){
+  const ids = Object.keys(C);
+  const stubIds = Object.keys(STUBS);
+  return `
+  <div class="home-hero">
+    <div class="eyebrow">Project Lighthouse · BodhiProtocol</div>
+    <h1>Capital markets, one diagram at a time.</h1>
+    <p>Someone joins the trading floor and hears: “the trade failed because the CCP rejected the novation after the FIX message.” They open this. They search one word. They understand in under a minute.</p>
+    <div class="hero-cta">
+      <div class="hero-chip solid" data-go="ccp">Start with CCP</div>
+      <div class="hero-chip" data-go="tradelifecycle">Trade Lifecycle</div>
+      <div class="hero-chip" data-go="repo">Repo</div>
+      <div class="hero-chip" data-go="mt103">MT103</div>
+      <div class="hero-chip" data-go="paths">Follow the Learning Path</div>
+    </div>
+  </div>
+
+  <div class="section-label">Explore Concepts <span class="cnt">${ids.length}</span></div>
+  <div class="map-grid">${ids.map(mapCard).join('')}</div>
+
+  <div class="section-label">Coming Soon <span class="cnt">${stubIds.length}</span></div>
+  <div class="map-grid">${stubIds.map(stubCard).join('')}</div>
+  ${footer()}`;
+}
+function renderCategory(cat){
+  const ids = Object.keys(C).filter(id=>C[id].cat===cat);
+  const label = CAT_LABEL[cat] || cat;
+  const header = `
+  <div class="crumb"><a data-go="home">Home</a><span>›</span><span class="cur">${label}</span></div>
+  <div class="home-hero" style="padding-bottom:8px">
+    <h1 style="font-size:2rem">${label}</h1>
+    <p style="font-size:.95rem">${ids.length} concept${ids.length===1?'':'s'} in this area.</p>
+  </div>`;
+  if(!ids.length){
+    return header + `<div class="empty-state">
+      <div class="es-ico">${ico(CAT_ICON[cat]||'overview')}</div>
+      <h3>${label} is coming soon</h3>
+      <p>We’re drawing the diagrams for this area. Meanwhile, explore the ${Object.keys(C).length} concepts already live.</p>
+      <div class="hero-cta" style="justify-content:center;margin-top:16px"><div class="hero-chip solid" data-go="home">Browse all concepts</div></div>
+    </div>${footer()}`;
+  }
+  return header + `<div class="map-grid">${ids.map(mapCard).join('')}</div>${footer()}`;
+}
+function renderGlossary(){
+  const ids = Object.keys(C).sort((a,b)=>C[a].title.localeCompare(C[b].title));
+  const rows = ids.map(id=>`<div class="gloss-item" data-go="${id}"><span class="g-term">${C[id].title}</span><span class="g-def">${C[id].plain}</span></div>`).join('');
+  return `
+  <div class="crumb"><a data-go="home">Home</a><span>›</span><span class="cur">Glossary</span></div>
+  <div class="home-hero" style="padding-bottom:8px"><h1 style="font-size:2rem">Glossary</h1><p style="font-size:.95rem">Every concept, plain-English, A–Z.</p></div>
+  <div class="card" style="padding:10px"><div class="glossary">${rows}</div></div>${footer()}`;
+}
+function renderLibrary(){
+  const ids = Object.keys(C);
+  const items = ids.map(id=>`
+    <div class="dl-item card" style="padding:18px">
+      <div class="dl-title" data-go="${id}"><span class="dl-ico">${ico(C[id].icon)}</span><h3>${C[id].title} — ${C[id].subtitle}</h3></div>
+      ${renderDiagram(C[id].works)}
+    </div>`).join('');
+  return `
+  <div class="crumb"><a data-go="home">Home</a><span>›</span><span class="cur">Diagrams Library</span></div>
+  <div class="home-hero" style="padding-bottom:8px"><h1 style="font-size:2rem">Diagrams Library</h1><p style="font-size:.95rem">Every diagram in one place. One picture, never forgotten.</p></div>
+  ${items}${footer()}`;
+}
+function renderPaths(){
+  const steps = PATHS.steps.map((id,i)=>{
+    const name = conceptName(id);
+    const sub = C[id] ? C[id].subtitle : 'Coming soon';
+    const last = i===PATHS.steps.length-1;
+    return `<div class="path-step">
+      <div class="path-rail"><span class="path-num">${i+1}</span>${last?'':'<span class="path-line"></span>'}</div>
+      <div class="path-body" data-go="${id}"><div class="pb-card"><h3>${name}</h3><p>${sub}</p></div></div>
+    </div>`;
+  }).join('');
+  return `
+  <div class="crumb"><a data-go="home">Home</a><span>›</span><span class="cur">Learning Paths</span></div>
+  <div class="home-hero" style="padding-bottom:8px"><h1 style="font-size:2rem">${PATHS.title}</h1><p style="font-size:.95rem">${PATHS.intro}</p></div>
+  <div style="max-width:640px">${steps}</div>${footer()}`;
+}
+function renderAbout(){
+  return `
+  <div class="crumb"><a data-go="home">Home</a><span>›</span><span class="cur">About</span></div>
+  <div class="home-hero">
+    <div class="eyebrow">Project Lighthouse</div>
+    <h1 style="font-size:2rem">Making complex topics simple and visual.</h1>
+    <p>The Capital Markets Atlas turns dense jargon into one unforgettable diagram per concept. A new joiner on any trading floor can search a single word — CCP, Novation, MT103 — and understand it in under a minute. Every concept links to its neighbours, so you’re never learning ideas in isolation. You’re building a knowledge graph.</p>
+    <div class="hero-cta"><div class="hero-chip solid" data-go="ccp">Start with CCP</div><div class="hero-chip" data-go="paths">Follow the Learning Path</div></div>
+  </div>${footer()}`;
+}
+
+function footer(){
+  return `<footer class="credit">
+    <div class="related">Part of the BodhiProtocol toolkit —
+      <a href="https://bodhiprotocol.github.io/capital-markets-blueprint-explorer/">Blueprint Explorer</a> ·
+      <a href="https://bodhiprotocol.github.io/trade-lifecycle-explorer/">Trade Lifecycle Explorer</a> ·
+      <a href="https://bodhiprotocol.github.io/llm-wiki/">LLM Wiki</a> ·
+      <a href="https://bodhiprotocol.github.io/technical-jargon-decoder/">Jargon Decoder</a>
+    </div>
+    <div class="meta">Built by a business analyst who builds · github.com/BodhiProtocol</div>
+  </footer>`;
+}
+
+/* =========================================================
+   BOOKMARKS & HISTORY (localStorage)
+   ========================================================= */
+const LS = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){ return []; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} },
+};
+function isBookmarked(id){ return LS.get('cma-bm').includes(id); }
+function toggleBookmark(id){
+  let bm = LS.get('cma-bm');
+  if(bm.includes(id)) bm = bm.filter(x=>x!==id); else bm.unshift(id);
+  LS.set('cma-bm',bm); updateBmCount(); return bm.includes(id);
+}
+function pushHistory(id){
+  if(!C[id]) return;
+  let h = LS.get('cma-hist').filter(x=>x!==id);
+  h.unshift(id); h = h.slice(0,12); LS.set('cma-hist',h);
+}
+function updateBmCount(){
+  const n = LS.get('cma-bm').length;
+  const el = document.getElementById('bmCount');
+  el.textContent = n; el.style.display = n?'grid':'none';
+}
+function panelRows(ids,emptyMsg){
+  if(!ids.length) return `<div class="result"><span class="r-none">${emptyMsg}</span></div>`;
+  return ids.filter(id=>C[id]).map(id=>`
+    <div class="result" data-go="${id}">
+      <span class="r-ico">${ico(C[id].icon)}</span>
+      <div><div class="r-title">${C[id].title}</div><div class="r-sub">${C[id].subtitle}</div></div>
+      <span class="r-cat">${CAT_LABEL[C[id].cat]}</span>
+    </div>`).join('');
+}
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+const view = document.getElementById('view');
+const SPECIAL = {glossary:renderGlossary,library:renderLibrary,paths:renderPaths,about:renderAbout};
+function render(){
+  const hash = location.hash.replace('#','');
+  let html;
+  if(!hash || hash==='home') html = renderHome();
+  else if(hash.startsWith('cat:')) html = renderCategory(hash.slice(4));
+  else if(SPECIAL[hash]) html = SPECIAL[hash]();
+  else if(C[hash]){ html = renderConcept(hash); pushHistory(hash); }
+  else html = renderHome();
+  view.innerHTML = html;
+  window.scrollTo(0,0);
+  updateNav(hash);
+  closeSidebar();
+  closePanels();
+  if(C[hash]) wireConceptPage(hash);
+}
+function go(target){
+  if(target==='home'){ if(location.hash==='' ) render(); else location.hash=''; return; }
+  if(location.hash.replace('#','')===target){ render(); return; }
+  location.hash = target;
+}
+window.addEventListener('hashchange', render);
+document.addEventListener('click', e=>{
+  const el = e.target.closest('[data-go]');
+  if(el){ go(el.dataset.go); }
+});
+
+/* concept page interactions: tabs, bookmark, copy link */
+function wireConceptPage(id){
+  const tabsEl = view.querySelectorAll('.tab');
+  tabsEl.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      const target = document.getElementById(tab.dataset.tab);
+      if(target){
+        const y = target.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({top:y,behavior:'smooth'});
+      }
+      tabsEl.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+  const bmToggle = document.getElementById('bmToggle');
+  if(bmToggle) bmToggle.addEventListener('click', ()=>{
+    const on = toggleBookmark(id);
+    bmToggle.classList.toggle('on',on);
+    bmToggle.querySelector('svg').setAttribute('fill',on?'currentColor':'none');
+  });
+  const copyLink = document.getElementById('copyLink');
+  if(copyLink) copyLink.addEventListener('click', ()=>{
+    const url = location.origin+location.pathname+'#'+id;
+    navigator.clipboard && navigator.clipboard.writeText(url);
+    const span = copyLink.querySelector('span'); const old = span.textContent;
+    span.textContent='Copied!'; setTimeout(()=>span.textContent=old,1400);
+  });
+  /* scrollspy */
+  const secs = TABS.map(t=>document.getElementById('sec-'+t.k)).filter(Boolean);
+  if('IntersectionObserver' in window){
+    const obs = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          const k = en.target.id;
+          tabsEl.forEach(t=>t.classList.toggle('active',t.dataset.tab===k));
+        }
+      });
+    },{rootMargin:'-64px 0px -70% 0px',threshold:0});
+    secs.forEach(s=>obs.observe(s));
+  }
+}
+
+/* =========================================================
+   SIDEBAR NAV
+   ========================================================= */
+function navItem(cat){
+  const target = cat.id==='overview' ? 'home' : (SPECIAL[cat.id]?cat.id:'cat:'+cat.id);
+  return `<div class="nav-item" data-nav="${cat.id}" data-go="${target}"><span class="ico">${ico(cat.icon)}</span>${cat.name}</div>`;
+}
+document.getElementById('navExplore').innerHTML = EXPLORE.map(navItem).join('');
+document.getElementById('navLearn').innerHTML = LEARN.map(navItem).join('');
+function updateNav(hash){
+  let active = 'overview';
+  if(hash.startsWith('cat:')) active = hash.slice(4);
+  else if(SPECIAL[hash]) active = hash;
+  else if(C[hash]) active = C[hash].cat;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.nav===active));
+}
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+const searchEl = document.getElementById('search');
+const resultsEl = document.getElementById('results');
+let selIndex = -1, currentResults = [];
+const SEARCH_INDEX = Object.keys(C).map(id=>({
+  id, title:C[id].title, subtitle:C[id].subtitle, cat:CAT_LABEL[C[id].cat], icon:C[id].icon,
+  hay:(id+' '+C[id].title+' '+C[id].subtitle+' '+C[id].lede+' '+CAT_LABEL[C[id].cat]).toLowerCase()
+}));
+function runSearch(){
+  const q = searchEl.value.trim().toLowerCase();
+  selIndex = -1;
+  if(!q){ resultsEl.classList.remove('show'); return; }
+  currentResults = SEARCH_INDEX.filter(r=>r.hay.includes(q)).slice(0,8);
+  resultsEl.innerHTML = currentResults.length
+    ? currentResults.map((r,i)=>`<div class="result" data-go="${r.id}" data-idx="${i}"><span class="r-ico">${ico(r.icon)}</span><div><div class="r-title">${r.title}</div><div class="r-sub">${r.subtitle}</div></div><span class="r-cat">${r.cat}</span></div>`).join('')
+    : `<div class="result"><span class="r-none">No concept matches “${searchEl.value}” yet.</span></div>`;
+  resultsEl.classList.add('show');
+}
+searchEl.addEventListener('input', runSearch);
+searchEl.addEventListener('focus', ()=>{ if(searchEl.value.trim()) runSearch(); });
+searchEl.addEventListener('keydown', e=>{
+  if(!resultsEl.classList.contains('show')) return;
+  if(e.key==='ArrowDown'){ e.preventDefault(); selIndex=Math.min(selIndex+1,currentResults.length-1); hl(); }
+  else if(e.key==='ArrowUp'){ e.preventDefault(); selIndex=Math.max(selIndex-1,0); hl(); }
+  else if(e.key==='Enter'){ const r=currentResults[selIndex>=0?selIndex:0]; if(r){ searchEl.value=''; resultsEl.classList.remove('show'); go(r.id); } }
+  else if(e.key==='Escape'){ resultsEl.classList.remove('show'); searchEl.blur(); }
+});
+function hl(){ resultsEl.querySelectorAll('.result').forEach((r,i)=>r.classList.toggle('sel',i===selIndex)); }
+document.addEventListener('keydown', e=>{
+  if(e.key==='/' && document.activeElement!==searchEl && !/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); searchEl.focus(); }
+});
+
+/* =========================================================
+   TOPBAR PANELS
+   ========================================================= */
+const bmBtn = document.getElementById('bookmarksBtn'), bmPanel = document.getElementById('bookmarksPanel');
+const histBtn = document.getElementById('historyBtn'), histPanel = document.getElementById('historyPanel');
+function closePanels(except){
+  [resultsEl,bmPanel,histPanel].forEach(p=>{ if(p!==except) p.classList.remove('show'); });
+}
+bmBtn.addEventListener('click', e=>{
+  e.stopPropagation();
+  const open = bmPanel.classList.contains('show'); closePanels();
+  if(!open){ bmPanel.innerHTML=`<div class="panel-head">Bookmarks</div>`+panelRows(LS.get('cma-bm'),'No bookmarks yet — tap the ☆ on any concept.'); bmPanel.classList.add('show'); }
+});
+histBtn.addEventListener('click', e=>{
+  e.stopPropagation();
+  const open = histPanel.classList.contains('show'); closePanels();
+  if(!open){ histPanel.innerHTML=`<div class="panel-head">Recently viewed</div>`+panelRows(LS.get('cma-hist'),'Nothing viewed yet.'); histPanel.classList.add('show'); }
+});
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.search-wrap')) resultsEl.classList.remove('show');
+  if(!e.target.closest('#bookmarksBtn')&&!e.target.closest('#bookmarksPanel')) bmPanel.classList.remove('show');
+  if(!e.target.closest('#historyBtn')&&!e.target.closest('#historyPanel')) histPanel.classList.remove('show');
+});
+
+/* =========================================================
+   THEME + MOBILE
+   ========================================================= */
+const themeBtn = document.getElementById('themeBtn');
+const sunIco='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>';
+const moonIco='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('themeIco').innerHTML = t==='dark'?moonIco:sunIco;
+  try{ localStorage.setItem('cma-theme',t); }catch(e){}
+}
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+  applyTheme(cur==='dark'?'light':'dark');
+});
+try{ const s=localStorage.getItem('cma-theme'); if(s) applyTheme(s); }catch(e){}
+
+const sidebar=document.getElementById('sidebar'), scrim=document.getElementById('scrim');
+function closeSidebar(){ sidebar.classList.remove('open'); scrim.classList.remove('show'); }
+document.getElementById('menuBtn').addEventListener('click', ()=>{ sidebar.classList.add('open'); scrim.classList.add('show'); });
+scrim.addEventListener('click', closeSidebar);
+
+/* =========================================================
+   INIT
+   ========================================================= */
+updateBmCount();
+render();
+</script>
+</body>
+</html>
